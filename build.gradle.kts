@@ -29,7 +29,7 @@ val sykepengesoknadKafkaVersion = "2026.12.02-12.38-6abf18c9"
 val inntektsmeldingKontraktVersion = "2026.04.15-10-22-eb2ae"
 val tokenSupportVersion = "6.0.12"
 val mockitoKotlinVersion = "2.2.0"
-val unleashVersion = "12.3.2"
+val unleashVersion = "12.3.3"
 
 dependencies {
     implementation(platform("org.jetbrains.kotlin:kotlin-bom"))
