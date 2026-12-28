@@ -25,8 +25,14 @@ class GlobalExceptionHandler {
         when (ex) {
             is AbstractApiError -> {
                 when (ex.loglevel) {
-                    LogLevel.WARN -> log.warn(ex.message, ex)
-                    LogLevel.ERROR -> log.error(ex.message, ex)
+                    LogLevel.WARN -> {
+                        log.warn(ex.message, ex)
+                    }
+
+                    LogLevel.ERROR -> {
+                        log.error(ex.message, ex)
+                    }
+
                     LogLevel.OFF -> {
                     }
                 }
@@ -34,10 +40,22 @@ class GlobalExceptionHandler {
                 ResponseEntity(ApiError(ex.reason), ex.httpStatus)
             }
 
-            is MissingRequestHeaderException -> skapResponseEntity(HttpStatus.BAD_REQUEST)
-            is JwtTokenInvalidClaimException -> skapResponseEntity(HttpStatus.UNAUTHORIZED)
-            is JwtTokenUnauthorizedException -> skapResponseEntity(HttpStatus.UNAUTHORIZED)
-            is HttpMediaTypeNotAcceptableException -> skapResponseEntity(HttpStatus.NOT_ACCEPTABLE)
+            is MissingRequestHeaderException -> {
+                skapResponseEntity(HttpStatus.BAD_REQUEST)
+            }
+
+            is JwtTokenInvalidClaimException -> {
+                skapResponseEntity(HttpStatus.UNAUTHORIZED)
+            }
+
+            is JwtTokenUnauthorizedException -> {
+                skapResponseEntity(HttpStatus.UNAUTHORIZED)
+            }
+
+            is HttpMediaTypeNotAcceptableException -> {
+                skapResponseEntity(HttpStatus.NOT_ACCEPTABLE)
+            }
+
             is ClientAbortException -> {
                 log.warn("ClientAbortException - ${request.method}: ${request.requestURI}", ex)
                 // The 4xx (Client Error) class of status code indicates that the client seems to have erred.
