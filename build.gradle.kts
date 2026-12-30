@@ -27,7 +27,7 @@ val kotestVersion = "6.3.0"
 val varselKotlinBuilderVersion = "1.1.0"
 val sykepengesoknadKafkaVersion = "2026.12.02-12.38-6abf18c9"
 val inntektsmeldingKontraktVersion = "2026.04.15-10-22-eb2ae"
-val tokenSupportVersion = "6.0.12"
+val tokenSupportVersion = "7.1.10"
 val mockitoKotlinVersion = "2.2.0"
 val unleashVersion = "12.3.3"
 
