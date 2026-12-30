@@ -14,7 +14,7 @@ updates:
 
   - package-ecosystem: gradle
     registries:
-      "maven-github"
+      - "maven-github"
     directory: "/"
     schedule:
       interval: daily
