@@ -25,7 +25,8 @@ import no.nav.helse.flex.vedtaksperiodebehandling.*
 import no.nav.inntektsmeldingkontrakt.Inntektsmelding
 import no.nav.security.mock.oauth2.MockOAuth2Server
 import no.nav.security.token.support.spring.test.EnableMockOAuth2Server
-import no.nav.tms.varsel.builder.VarselActionBuilder
+import no.nav.tms.varsel.action.InaktiverVarsel
+import no.nav.tms.varsel.action.OpprettVarsel
 import org.apache.kafka.clients.consumer.Consumer
 import org.apache.kafka.clients.producer.Producer
 import org.apache.kafka.clients.producer.ProducerRecord
@@ -311,6 +312,6 @@ abstract class FellesTestOppsett {
     }
 }
 
-fun String.tilOpprettVarselInstance(): VarselActionBuilder.OpprettVarselInstance = objectMapper.readValue(this)
+fun String.tilOpprettVarselInstance(): OpprettVarsel = objectMapper.readValue(this)
 
-fun String.tilInaktiverVarselInstance(): VarselActionBuilder.InaktiverVarselInstance = objectMapper.readValue(this)
+fun String.tilInaktiverVarselInstance(): InaktiverVarsel = objectMapper.readValue(this)
