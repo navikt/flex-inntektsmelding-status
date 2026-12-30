@@ -41,12 +41,9 @@ class Brukervarsel(
                     )
                 aktivFremTil = synligFremTil.atZone(UTC)
                 link = inntektsmeldingManglerUrl
-                eksternVarsling =
-                    if (brukEksternVarsling) {
-                        EksternVarslingBestilling()
-                    } else {
-                        null
-                    }
+                if (brukEksternVarsling) {
+                    eksternVarsling { }
+                }
             }
 
         kafkaProducer.send(ProducerRecord(MINSIDE_BRUKERVARSEL, bestillingId, opprettVarsel)).get()
@@ -75,10 +72,9 @@ class Brukervarsel(
                         )
                     aktivFremTil = synligFremTil.atZone(UTC)
                     link = lenke
-                    eksternVarsling =
-                        EksternVarslingBestilling(
-                            prefererteKanaler = listOf(EksternKanal.SMS),
-                        )
+                    eksternVarsling {
+                        preferertKanal = EksternKanal.SMS
+                    }
                 }
             kafkaProducer.send(ProducerRecord(MINSIDE_BRUKERVARSEL, bestillingId, opprettVarsel)).get()
             log.info("Bestilte beskjed for forelagte opplysninger $bestillingId")
@@ -108,7 +104,7 @@ class Brukervarsel(
                     )
                 aktivFremTil = synligFremTil.atZone(UTC)
                 link = null
-                eksternVarsling = EksternVarslingBestilling()
+                eksternVarsling { }
             }
 
         kafkaProducer.send(ProducerRecord(MINSIDE_BRUKERVARSEL, bestillingId, opprettVarsel)).get()
